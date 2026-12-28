@@ -15,14 +15,13 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Hooks {
-
-    @Before
+    @Before("not @api")
     public void setUp() {
         DriverManager.initDriver();
         DriverManager.getDriver().get(ConfigManager.getInstance().get("app.url"));
     }
 
-    @After
+    @After("not @api")
     public void tearDown(Scenario scenario) {
         if (scenario.isFailed() && ConfigManager.getInstance().getBoolean("screenshot.on.failure")) {
             takeScreenshot(scenario);
