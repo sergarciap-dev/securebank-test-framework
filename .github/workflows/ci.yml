@@ -33,6 +33,8 @@ jobs:
 
       - name: Ejecutar tests con Maven
         run: mvn clean test -Dheadless=true
+        env:
+          REQRES_API_KEY: ${{ secrets.REQRES_API_KEY }}
 
       - name: Subir screenshots
         if: always()
