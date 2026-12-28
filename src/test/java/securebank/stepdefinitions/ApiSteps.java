@@ -58,12 +58,11 @@ public class ApiSteps {
                 .get("https://reqres.in/api/users/2");
     }
 
-    @Y("el saldo es mayor a {int}")
-    public void verifyBalance(int min) {
-        Integer balance = response.jsonPath().getObject("data.balance", Integer.class);
-        if (balance == null) {
-            balance = response.jsonPath().getInt("data.id");
-        }
-        Assert.assertTrue(balance > min, "❌ Saldo: " + balance);
+    @Y("el usuario consultado es el {int}")
+    public void verifyUser(int id) {
+        Assert.assertEquals(
+                response.jsonPath().getInt("data.id"),
+                id,
+                "❌ Usuario inesperado. Body: " + response.asString());
     }
 }
