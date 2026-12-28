@@ -32,7 +32,7 @@ jobs:
           restore-keys: ${{ runner.os }}-m2
 
       - name: Ejecutar tests con Maven
-        run: mvn clean test
+        run: mvn clean test -Dheadless=true
 
       - name: Subir screenshots
         if: always()
