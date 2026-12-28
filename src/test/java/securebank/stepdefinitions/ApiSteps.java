@@ -42,13 +42,15 @@ public class ApiSteps {
         authToken = token;
     }
 
-    @Cuando("consulto mi saldo")
-    public void consultoMiSaldo() {
-        response = RestAssured.given()
-                .contentType(ContentType.JSON)
-                .header("Authorization", "Bearer " + authToken)
-                .when()
-                .get("https://reqres.in/api/users/2");
+   @Cuando("consulto mi saldo")
+public void consultoMiSaldo() {
+    response = RestAssured.given()
+            .contentType(ContentType.JSON)
+            .header("Authorization", "Bearer " + authToken)
+            .when()
+            .get("https://reqres.in/api/users/2");
+    System.out.println("BALANCE STATUS: " + response.getStatusCode());
+    System.out.println("BALANCE BODY: " + response.asString());
     }
 
     @Y("el saldo es mayor a {int}")
