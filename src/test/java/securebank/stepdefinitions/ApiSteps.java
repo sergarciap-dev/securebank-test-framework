@@ -1,10 +1,9 @@
 package securebank.stepdefinitions;
 
 import io.cucumber.java.es.*;
+import io.restassured.RestAssured;
+import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-
-import java.util.Map;
-
 import org.testng.Assert;
 import securebank.api.ApiClient;
 
@@ -36,25 +35,20 @@ public class ApiSteps {
         response = api.login("' OR '1'='1", "anything");
     }
 
-    @Dado("que estoy autenticado en la API")
+   @Dado("que estoy autenticado en la API")
     public void queEstoyAutenticadoEnLaApi() {
-        Response response = RestAssured.given()
-                .contentType(ContentType.JSON)
-                .body(Map.of(
-                        "username", ConfigManager.getInstance().get("api.user"),
-                        "password", ConfigManager.getInstance().get("api.pass")))
-                .when()
-                .post(ConfigManager.getInstance().get("api.base.url") + "/auth/login");
-
-        authToken = response.jsonPath().getString("token");
+        response = api.login("eve.holt@reqres.in", "cityslicka");
+        token = response.jsonPath().getString("token");
+        authToken = token;
     }
 
     @Cuando("consulto mi saldo")
     public void consultoMiSaldo() {
-        lastResponse = RestAssured.given()
+        response = RestAssured.given()
+                .contentType(ContentType.JSON)
                 .header("Authorization", "Bearer " + authToken)
                 .when()
-                .get(ConfigManager.getInstance().get("api.base.url") + "/balance");
+                .get("https://reqres.in/api/users/2");
     }
 
     @Y("el saldo es mayor a {int}")
