@@ -21,5 +21,4 @@ Entonces recibo status 400
 Dado que estoy autenticado en la API
 Cuando consulto mi saldo
 Entonces recibo status 200
-Y el usuario consultado es el 2
-# language: es
+Y el usuario consultado es el 2# language: es
