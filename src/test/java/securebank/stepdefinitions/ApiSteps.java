@@ -48,17 +48,14 @@ public class ApiSteps {
     @Cuando("consulto mi saldo")
     public void consultoMiSaldo() {
         String apiKey = System.getenv("REQRES_API_KEY");
-        var request = RestAssured.given()
-                .contentType(ContentType.JSON);
+        Assert.assertTrue(apiKey != null && !apiKey.isBlank(),
+                "❌ Falta la variable de entorno REQRES_API_KEY");
 
-        if (apiKey != null && !apiKey.isBlank()) {
-            request.header("x-api-key", apiKey);
-        }
-        if (authToken != null && !authToken.isBlank()) {
-            request.header("Authorization", "Bearer " + authToken);
-        }
-
-        response = request.when().get("https://reqres.in/api/users/2");
+        response = RestAssured.given()
+                .contentType(ContentType.JSON)
+                .header("x-api-key", apiKey)
+                .when()
+                .get("https://reqres.in/api/users/2");
     }
 
     @Y("el saldo es mayor a {int}")

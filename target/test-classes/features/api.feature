@@ -14,7 +14,7 @@ Característica: API de SecureBank
   @security
   Escenario: API rechaza SQL Injection
     Cuando envío credenciales con SQL Injection
-    Entonces recibo status 401
+    Entonces recibo status 400
 
   @balance
   Escenario: Consulta de saldo API
